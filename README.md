@@ -1,42 +1,46 @@
-# 以下為Web 3D 的解說
-   ##### 可以點選 [這裡](https://yuyeh.github.io/Web3D/index.html) 跳轉到預覽頁面。
-   ###### 如有任何問題，請發送信件到此信箱: kevinyytsai12@gmail.com
+# Web 3D 作品集
 
-   各項狀態:&nbsp;&nbsp;✅:已完成&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🔄:待補中
+[![Deploy to GitHub Pages](https://github.com/YuYeh/Web3D/actions/workflows/deploy.yml/badge.svg)](https://github.com/YuYeh/Web3D/actions/workflows/deploy.yml)
 
- * ✅ [Xmas Lights with HTML & CSS](https://yuyeh.github.io/Web3D/ChristmasTree.html)
+以 **Three.js / WebGL**、**HTML/CSS** 與 **Node.js / Socket.IO** 開發的 Web 3D 互動練習與專題作品。
 
- * ✅ [Gallery layout](https://yuyeh.github.io/Web3D/Gallery.html)
+[作品集首頁（GitHub Pages）](https://yuyeh.github.io/Web3D/)
 
- * ✅ [Harry Potter](https://yuyeh.github.io/Web3D/Gallery_Ver2.0.html)
+---
 
- * ✅ <a href="https://yuyeh.github.io/Web3D/CircleRectCollisionByServer.zip" download="CircleRectCollisionByServer.zip">Node.js, Shelljs, Native Methods [zip]</a>
+## 技術重點
 
- * ✅ <a href="https://yuyeh.github.io/Web3D/RaceByServer.zip" download="RaceByServer.zip">Race by server (socket.io) [zip]</a>
+* **3D 空間光影與多視角監控**：以 Three.js 建立展間場景，實作多組 `SpotLight` 陰影、關鍵影格自動擺頭監視器，以及多個獨立 `WebGLRenderer` 同步呈現四分割監控畫面。
+* **鏡頭互動與物件拾取**：透過四元數（Quaternion SLERP）實作平滑運鏡，並結合 `Raycaster` 點擊畫作顯示資訊、搭配平面圖 Image Map 切換監控鏡頭。
+* **感測器與碰撞偵測**：串接行動裝置陀螺儀（`deviceorientation`）控制迷宮重力方向，處理球體互撞、牆面反彈與進洞判定。
+* **前後端整合與即時連線**：涵蓋 Node.js + ShellJS 呼叫 C 語言原生碰撞運算，以及 Express + Socket.IO 雙人即時同步 3D 賽車狀態。
 
- * ✅ [Tilt Labyrinth](https://yuyeh.github.io/Web3D/TiltLabyrinth.html)
+---
 
-#### Xmas Lights with HTML & CSS
+## 作品列表
 
-藉由Html，CSS以及javascript實作聖誕樹燈泡的運作。
+| 作品與連結 | 核心技術 | 操作方式 | 預覽 |
+| :--- | :--- | :--- | :---: |
+| [**Xmas Lights**](https://yuyeh.github.io/Web3D/ChristmasTree.html) | 多層 CSS Keyframe 飄雪視差、JS 動態 HSL 彩燈、音訊控制 | 上方按鈕切換開關燈、同步/隨機閃爍與背景音樂 | <img src="gifs/ChristmasTree.gif" width="220" alt="Xmas Lights"> |
+| [**3D Gallery Layout**](https://yuyeh.github.io/Web3D/Gallery.html) | Three.js 展間建模、SpotLight / DirectionalLight 陰影、Keyframe 監視器 | 滑鼠拖曳旋轉與縮放；按鈕切換燈光、監視器與視角，滑桿調整亮度 | <img src="gifs/Gallery.gif" width="220" alt="3D Gallery Layout"> |
+| [**Harry Potter 3D Gallery**](https://yuyeh.github.io/Web3D/Gallery_Ver2.0.html) | 多重 `WebGLRenderer` 四分割監控、Quaternion 平滑運鏡、Raycaster 拾取、平面圖 Image Map | 下拉選單移動鏡頭、點擊畫作看角色介紹、點地圖標記切換右側監視器 | <img src="gifs/HarryPotter.gif" width="220" alt="Harry Potter 3D Gallery"> |
+| [**Tilt Labyrinth**](https://yuyeh.github.io/Web3D/TiltLabyrinth.html) | 手機陀螺儀重力投影、球體/牆面/洞口碰撞偵測 | 以手機開啟並傾斜機身，將紅球滾入綠洞、避開黑洞 | <img src="gifs/TiltLabyrinth.gif" width="220" alt="Tilt Labyrinth"> |
+| [**Circle-Rect Collision**](https://www.youtube.com/watch?v=S_1UR-1uUT4)<br>[下載專案 (.zip)](https://yuyeh.github.io/Web3D/CircleRectCollisionByServer.zip) | Node.js + Express + ShellJS 呼叫 C 編譯程式（`CircleRect.exe`）回傳碰撞結果 | 調整圓形半徑滑桿、勾選音效開關，點擊 `Start/Pause` 控制模擬 | [![Circle-Rect Collision](https://img.youtube.com/vi/S_1UR-1uUT4/hqdefault.jpg)](https://www.youtube.com/watch?v=S_1UR-1uUT4) |
+| [**Multiplayer Racing**](https://www.youtube.com/watch?v=5jw1SlSFIKQ)<br>[下載專案 (.zip)](https://yuyeh.github.io/Web3D/RaceByServer.zip) | Express + Socket.IO 雙人狀態廣播、Three.js 載入 OBJ/MTL 3D 賽車模型 | 雙方按下 `ready` 準備，點擊 `step` 控制車輛競速 | [![Multiplayer Racing](https://img.youtube.com/vi/5jw1SlSFIKQ/hqdefault.jpg)](https://www.youtube.com/watch?v=5jw1SlSFIKQ) |
 
-#### Gallery layout
+---
 
-建立畫廊空間以及監視器運行的模擬。
+## Roadmap
 
-#### Harry Potter
+- [x] 壓縮預覽 GIF 至 5 MB 以內，改善載入速度
+- [x] 重構首頁卡片版面並為各互動子頁加上返回首頁導覽
+- [x] 修復 3D 畫廊 `OrbitControls.js` 失效的 CDN 連結
+- [ ] 將 `Gallery.html` 的 Imgur 外連貼圖改指專案本地 `images/` 資源
+- [ ] 視需求補強各子頁互動細節（如 `TiltLabyrinth` 桌面鍵盤支援與資源載入提示）
 
-哈利波特系列的畫廊展示，下拉式選單選擇任一角色會將鏡頭移動到該畫作前面，點選畫作即可顯示該人物詳細資訊。此外，右下角有全部位置的監視器畫面，可點擊右上方地圖選擇要操作的監視器。
+---
 
-#### Node.js, Shelljs, Native Methods
+## 聯絡方式
 
-藉由後端的Node.js，透過shelljs執行碰撞偵測演算法的exe檔後，將其運算結果傳回browser並輸出在頁面上，實作出碰撞偵測的效果。
-
-#### Race by server(socket.io)
-
-前端的client連接到server上的three.js網頁，每個client操作自己的車子比賽，並將指令上傳至server,利用socket.io將資訊broadcast給其他的client,在其他host端上更新graphics內容，顯示各個client的車子運行結果，實作出realtime雙人競爭的賽車遊戲。
-
-
-#### Tilt Labyrinth
-
-利用手機的陀螺儀實作Tilt Labyrinth遊戲(碰撞偵測)。
+* **GitHub**：[YuYeh](https://github.com/YuYeh)
+* **Email**：[kevinyytsai12@gmail.com](mailto:kevinyytsai12@gmail.com)
