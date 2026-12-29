@@ -131,7 +131,8 @@
 			border-bottom: 1px solid var(--card-border);
 		}
 
-		.media img {
+		.media img,
+		.media iframe {
 			width: 100%;
 			height: 100%;
 			border: 0;
@@ -364,7 +365,7 @@
 			</article>
 
 			<article class="card">
-				<a class="media" href="https://www.youtube.com/watch?v=S_1UR-1uUT4" target="_blank" rel="noopener noreferrer" aria-label="觀看 Circle-Rect Collision 展示影片">
+				<a class="media video-facade" href="https://www.youtube.com/watch?v=S_1UR-1uUT4" data-video-id="S_1UR-1uUT4" data-video-title="Circle-Rect Collision Demo" target="_blank" rel="noopener noreferrer" aria-label="原地播放 Circle-Rect Collision 展示影片">
 					<img src="https://img.youtube.com/vi/S_1UR-1uUT4/hqdefault.jpg" alt="Circle-Rect Collision Demo" loading="lazy">
 					<span class="play-badge">▶ Video Demo</span>
 				</a>
@@ -388,7 +389,7 @@
 			</article>
 
 			<article class="card">
-				<a class="media" href="https://www.youtube.com/watch?v=5jw1SlSFIKQ" target="_blank" rel="noopener noreferrer" aria-label="觀看 Multiplayer Racing 展示影片">
+				<a class="media video-facade" href="https://www.youtube.com/watch?v=5jw1SlSFIKQ" data-video-id="5jw1SlSFIKQ" data-video-title="Multiplayer Racing Demo" target="_blank" rel="noopener noreferrer" aria-label="原地播放 Multiplayer Racing 展示影片">
 					<img src="https://img.youtube.com/vi/5jw1SlSFIKQ/hqdefault.jpg" alt="Multiplayer Racing Demo" loading="lazy">
 					<span class="play-badge">▶ Video Demo</span>
 				</a>
@@ -412,5 +413,23 @@
 			</article>
 		</section>
 	</main>
+
+	<script>
+		document.querySelectorAll('.video-facade').forEach(function (link) {
+			link.addEventListener('click', function (e) {
+				if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+				e.preventDefault();
+				var wrapper = document.createElement('div');
+				wrapper.className = 'media';
+				var iframe = document.createElement('iframe');
+				iframe.src = 'https://www.youtube.com/embed/' + link.dataset.videoId + '?autoplay=1&rel=0';
+				iframe.title = link.dataset.videoTitle || 'YouTube Demo';
+				iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+				iframe.allowFullscreen = true;
+				wrapper.appendChild(iframe);
+				link.replaceWith(wrapper);
+			});
+		});
+	</script>
 </body>
 </html>
