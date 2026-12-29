@@ -1,57 +1,416 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
 <head>
-<meta http-equiv="Content-Type" name="viewport" content="text/html, charset=utf-8, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=3.0">
-<title>2019 Web 3D</title>
-<style>
-	body {
-		font-family: Helvetica, Arial, 'Heiti TC', 'Microsoft JhengHei', sans-serif;
-	}
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Web 3D Portfolio — YuYeh</title>
+	<style>
+		:root {
+			--bg-color: #f4f6f8;
+			--card-bg: #ffffff;
+			--card-border: #dde3ea;
+			--card-hover-border: #1e3a5f;
+			--card-hover-shadow: 0 10px 24px -12px rgba(30, 58, 95, 0.16);
+			--primary-color: #1e3a5f;
+			--primary-hover: #2c4f7c;
+			--text-main: #0f172a;
+			--text-sub: #475569;
+			--muted: #64748b;
+			--tag-bg: #eef2f6;
+			--tag-border: #d8e0ea;
+			--tag-text: #334155;
+			--media-bg: #e2e8f0;
+			--accent-bar: #1e3a5f;
+		}
 
-	#info {
-		width: 100%;
-		padding: 10px;
-		text-align: center;
-	}
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
 
-	#hw {
-		padding: 10px;
-		text-align: center;
-	}
-</style>
+		body {
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Microsoft JhengHei", sans-serif;
+			background-color: var(--bg-color);
+			color: var(--text-main);
+			line-height: 1.6;
+			padding: 3rem 1.25rem 4rem;
+			min-height: 100vh;
+		}
+
+		header {
+			max-width: 1200px;
+			margin: 0 auto 2.5rem;
+			padding-bottom: 1.5rem;
+			border-bottom: 1px solid var(--card-border);
+		}
+
+		header::before {
+			content: "";
+			display: block;
+			width: 44px;
+			height: 3px;
+			border-radius: 999px;
+			background: var(--accent-bar);
+			margin-bottom: 1rem;
+			transition: background-color 0.25s ease;
+		}
+
+		header h1 {
+			font-size: clamp(1.9rem, 3.5vw, 2.35rem);
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			margin-bottom: 0.5rem;
+		}
+
+		.subtitle {
+			color: var(--text-sub);
+			font-size: 0.98rem;
+			max-width: 660px;
+			margin-bottom: 1.1rem;
+		}
+
+		.author-links {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 0.65rem;
+			color: var(--text-sub);
+			font-size: 0.9rem;
+		}
+
+		.author-links a {
+			color: var(--primary-color);
+			text-decoration: none;
+			padding: 0.24rem 0.72rem;
+			border-radius: 9999px;
+			background: var(--card-bg);
+			border: 1px solid var(--card-border);
+			transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+		}
+
+		.author-links a:hover {
+			border-color: var(--primary-color);
+			transform: translateY(-1px);
+		}
+
+		main {
+			max-width: 1200px;
+			margin: 0 auto;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+			gap: 1.75rem;
+		}
+
+		.card {
+			display: flex;
+			flex-direction: column;
+			background-color: var(--card-bg);
+			border: 1px solid var(--card-border);
+			border-radius: 0.4rem;
+			overflow: hidden;
+			transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+		}
+
+		.card:hover {
+			transform: translateY(-3px);
+			box-shadow: var(--card-hover-shadow);
+			border-color: var(--card-hover-border);
+		}
+
+		.media {
+			position: relative;
+			display: block;
+			width: 100%;
+			aspect-ratio: 16 / 10;
+			background-color: var(--media-bg);
+			overflow: hidden;
+			border-bottom: 1px solid var(--card-border);
+		}
+
+		.media img {
+			width: 100%;
+			height: 100%;
+			border: 0;
+			display: block;
+			object-fit: cover;
+			transition: transform 0.3s ease;
+		}
+
+		.play-badge {
+			position: absolute;
+			right: 0.75rem;
+			bottom: 0.75rem;
+			padding: 0.28rem 0.65rem;
+			border-radius: 9999px;
+			background: rgba(15, 23, 42, 0.82);
+			color: #ffffff;
+			font-size: 0.75rem;
+			font-weight: 600;
+			letter-spacing: 0.02em;
+			backdrop-filter: blur(4px);
+			transition: background-color 0.2s ease;
+		}
+
+		.card:hover .play-badge {
+			background: var(--primary-color);
+		}
+
+		.card:hover .media img {
+			transform: scale(1.03);
+		}
+
+		.card-body {
+			display: flex;
+			flex-direction: column;
+			flex-grow: 1;
+			padding: 1.25rem;
+		}
+
+		.card-meta {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 0.35rem;
+		}
+
+		.card-index {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: 0.78rem;
+			letter-spacing: 0.06em;
+			color: var(--muted);
+		}
+
+		.card-kind {
+			font-size: 0.72rem;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			color: var(--muted);
+		}
+
+		.card-title {
+			font-size: 1.15rem;
+			font-weight: 600;
+			color: var(--text-main);
+			margin-bottom: 0.45rem;
+		}
+
+		.card-desc {
+			font-size: 0.92rem;
+			color: var(--text-sub);
+			flex-grow: 1;
+			margin-bottom: 0.95rem;
+		}
+
+		.tags {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.4rem;
+			margin-bottom: 1rem;
+		}
+
+		.tag {
+			font-size: 0.74rem;
+			font-weight: 500;
+			color: var(--tag-text);
+			background: var(--tag-bg);
+			border: 1px solid var(--tag-border);
+			border-radius: 9999px;
+			padding: 0.15rem 0.6rem;
+		}
+
+		.actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.6rem;
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			padding: 0.44rem 0.9rem;
+			border-radius: 0.35rem;
+			font-size: 0.85rem;
+			font-weight: 600;
+			text-decoration: none;
+			transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+		}
+
+		.btn-primary {
+			background: var(--primary-color);
+			color: #ffffff;
+		}
+
+		.btn-primary:hover {
+			background: var(--primary-hover);
+		}
+
+		.btn-secondary {
+			background: transparent;
+			color: var(--text-main);
+			border: 1px solid var(--card-border);
+		}
+
+		.btn-secondary:hover {
+			border-color: var(--primary-color);
+			color: var(--primary-color);
+		}
+	</style>
 </head>
 <body>
-<div id="info">
-Web 3D with Three.JS<br/>
-Spring 2019<br/>
-蔡育曄 (YuYeh)<br/>
-信箱聯絡請點選<a href="mailto:kevinyytsai12@gmail.com"><font color="lightblue">這裡</font></a><br/>
-</div>
+	<header>
+		<h1>Web 3D Portfolio</h1>
+		<p class="subtitle">Three.js、WebGL 與即時互動網頁作品集，涵蓋 3D 展間漫遊、多視角監控、物理碰撞與多人連線。</p>
+		<div class="author-links">
+			<span>蔡育曄 (YuYeh)</span>
+			<a href="https://github.com/YuYeh/Web3D" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+			<a href="mailto:kevinyytsai12@gmail.com">Contact Email</a>
+		</div>
+	</header>
 
-<div id="hw">
-	<table border="1" style="margin-left: auto; margin-right: auto;">
-		<tr align="center">
-			<td width="33%"><img src="gifs/ChristmasTree.gif" width="400px" height="400px"/></td>
-			<td width="33%"><img src="gifs/Gallery.gif" width="400px" height="400px"/></td>
-			<td width="33%"><img src="gifs/HarryPotter.gif" width="500px" height="380px"/></td>
-		</tr>
-		<tr align="center">
-			<td><a href="ChristmasTree.html">ChristmasTree.html</a><br/>Xmas Lights with HTML & CSS</td>
-			<td><a href="Gallery.html">Gallery.html</a><br/>Gallery layout</td>
-			<td><a href="Gallery_Ver2.0.html">Gallery_Ver2.0.html</a><br/>Harry Potter</td>
-		</tr>
-		<tr align="center">
-			<td width="33%"><iframe width="400px" height="400px" src="https://www.youtube.com/embed/S_1UR-1uUT4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></td>
-			<td width="33%"><iframe width="400px" height="400px" src="https://www.youtube.com/embed/5jw1SlSFIKQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></td>
-			<td width="33%"><img src="gifs/TiltLabyrinth.gif" width="500px" height="380px"/></td>
-		</tr>
-		<tr align="center">
-			<td><a href="https://yuyeh.github.io/Web3D/CircleRectCollisionByServer.zip" download="CircleRectCollisionByServer.zip">CircleRectCollisionByServer.zip</a><br/>Node.js, Shelljs, Native Methods</td>
-			<td><a href="https://yuyeh.github.io/Web3D/RaceByServer.zip" download="RaceByServer.zip">RaceByServer.zip</a><br/>Race by server (socket.io)</td>
-			<td><a href="TiltLabyrinth.html">TiltLabyrinth.html</a><br/>Tilt Labyrinth</td>
-		</tr>
-	</table>
-</div>
+	<main>
+		<section class="grid">
+			<article class="card">
+				<div class="media">
+					<img src="gifs/ChristmasTree.gif" alt="Xmas Lights with HTML and CSS preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">01</span>
+						<span class="card-kind">Interactive</span>
+					</div>
+					<h2 class="card-title">Xmas Lights with HTML &amp; CSS</h2>
+					<p class="card-desc">結合多層 CSS 飄雪動畫、動態 HSL 聖誕燈泡與背景音樂控制的互動賀卡頁面。</p>
+					<div class="tags">
+						<span class="tag">HTML / CSS</span>
+						<span class="tag">JavaScript</span>
+						<span class="tag">jQuery</span>
+					</div>
+					<div class="actions">
+						<a class="btn btn-primary" href="ChristmasTree.html">開啟 Demo</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="card">
+				<div class="media">
+					<img src="gifs/Gallery.gif" alt="3D Gallery Layout preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">02</span>
+						<span class="card-kind">Interactive</span>
+					</div>
+					<h2 class="card-title">3D Gallery Layout</h2>
+					<p class="card-desc">以 Three.js 打造 3D 畫廊空間，實作多組聚光燈陰影、即時亮度調整與自動擺頭監視器視角切換。</p>
+					<div class="tags">
+						<span class="tag">Three.js</span>
+						<span class="tag">WebGL</span>
+						<span class="tag">Lighting &amp; Shadow</span>
+					</div>
+					<div class="actions">
+						<a class="btn btn-primary" href="Gallery.html">開啟 Demo</a>
+						<a class="btn btn-secondary" href="images/Gallery floor plan.jpg" target="_blank" rel="noopener noreferrer">平面圖</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="card">
+				<div class="media">
+					<img src="gifs/HarryPotter.gif" alt="Harry Potter 3D Gallery preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">03</span>
+						<span class="card-kind">Interactive</span>
+					</div>
+					<h2 class="card-title">Harry Potter 3D Gallery</h2>
+					<p class="card-desc">主題展間升級版：支援下拉選單平滑運鏡、Raycaster 點擊畫作簡介，以及四分割監控畫面與平面圖遙控。</p>
+					<div class="tags">
+						<span class="tag">Three.js</span>
+						<span class="tag">Raycaster</span>
+						<span class="tag">Multi-Viewport</span>
+					</div>
+					<div class="actions">
+						<a class="btn btn-primary" href="Gallery_Ver2.0.html">開啟 Demo</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="card">
+				<div class="media">
+					<img src="gifs/TiltLabyrinth.gif" alt="Tilt Labyrinth preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">04</span>
+						<span class="card-kind">Interactive</span>
+					</div>
+					<h2 class="card-title">Tilt Labyrinth</h2>
+					<p class="card-desc">透過行動裝置陀螺儀（DeviceOrientation）驅動重力方向，實作 3D 滾球迷宮與球體、牆面及洞口碰撞偵測。</p>
+					<div class="tags">
+						<span class="tag">Three.js</span>
+						<span class="tag">Physics Collision</span>
+						<span class="tag">Gyroscope</span>
+					</div>
+					<div class="actions">
+						<a class="btn btn-primary" href="TiltLabyrinth.html">開啟 Demo</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="card">
+				<a class="media" href="https://www.youtube.com/watch?v=S_1UR-1uUT4" target="_blank" rel="noopener noreferrer" aria-label="觀看 Circle-Rect Collision 展示影片">
+					<img src="https://img.youtube.com/vi/S_1UR-1uUT4/hqdefault.jpg" alt="Circle-Rect Collision Demo" loading="lazy">
+					<span class="play-badge">▶ Video Demo</span>
+				</a>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">05</span>
+						<span class="card-kind">Client-Server</span>
+					</div>
+					<h2 class="card-title">Circle-Rect Collision (Client-Server)</h2>
+					<p class="card-desc">前端 Three.js 透過 Node.js + ShellJS 呼叫 C 原生編譯的碰撞偵測程式，即時回傳結果並觸發視覺與音效回饋。</p>
+					<div class="tags">
+						<span class="tag">Node.js</span>
+						<span class="tag">ShellJS</span>
+						<span class="tag">C Native</span>
+					</div>
+					<div class="actions">
+						<a class="btn btn-primary" href="https://www.youtube.com/watch?v=S_1UR-1uUT4" target="_blank" rel="noopener noreferrer">觀看影片</a>
+						<a class="btn btn-secondary" href="CircleRectCollisionByServer.zip" download="CircleRectCollisionByServer.zip">下載專案 (.zip)</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="card">
+				<a class="media" href="https://www.youtube.com/watch?v=5jw1SlSFIKQ" target="_blank" rel="noopener noreferrer" aria-label="觀看 Multiplayer Racing 展示影片">
+					<img src="https://img.youtube.com/vi/5jw1SlSFIKQ/hqdefault.jpg" alt="Multiplayer Racing Demo" loading="lazy">
+					<span class="play-badge">▶ Video Demo</span>
+				</a>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">06</span>
+						<span class="card-kind">Client-Server</span>
+					</div>
+					<h2 class="card-title">Multiplayer Racing (Socket.IO)</h2>
+					<p class="card-desc">以 Express + Socket.IO 串接多端點 Three.js 賽車畫面，即時廣播玩家操作並同步 3D 車體位置與儀表狀態。</p>
+					<div class="tags">
+						<span class="tag">Three.js</span>
+						<span class="tag">Socket.IO</span>
+						<span class="tag">Node.js</span>
+					</div>
+					<div class="actions">
+						<a class="btn btn-primary" href="https://www.youtube.com/watch?v=5jw1SlSFIKQ" target="_blank" rel="noopener noreferrer">觀看影片</a>
+						<a class="btn btn-secondary" href="RaceByServer.zip" download="RaceByServer.zip">下載專案 (.zip)</a>
+					</div>
+				</div>
+			</article>
+		</section>
+	</main>
 </body>
-
 </html>

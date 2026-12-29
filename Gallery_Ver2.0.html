@@ -1,9 +1,29 @@
 <!DOCTYPE html>
 
 <html>
-<title>Harry Potter Gallery</title>
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harry Potter Gallery</title>
 <style>
+	.back-home {
+		position: fixed;
+		top: 12px;
+		left: 12px;
+		z-index: 9999;
+		padding: 6px 12px;
+		border-radius: 999px;
+		background: rgba(15, 23, 42, 0.78);
+		color: #f8fafc;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+		font-size: 13px;
+		text-decoration: none;
+		border: 1px solid rgba(255, 255, 255, 0.22);
+		backdrop-filter: blur(4px);
+	}
+	.back-home:hover {
+		background: rgba(30, 41, 59, 0.95);
+	}
 	#container {
 		width: 50vw;
 		height: 70vh;
@@ -57,6 +77,7 @@
 </style>
 </head>
 <body>
+	<a class="back-home" href="index.html">← 返回作品集</a>
 	<h1 style="font-size:2em; text-align:center; margin:15px">Harry Potter </h1><hr> <!-- Gallery -->
 	<div id="container"></div>
 	<div style="text-align:center;">Please select:
@@ -95,7 +116,7 @@
     </div>
 	<p id="words" style="margin: 10px;text-align: justify;font-family:Microsoft JhengHei;text-indent:2em "></p>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-	<script src="https://threejs.org/examples/js/controls/OrbitControls.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 	<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
 <script>
 class Light {
