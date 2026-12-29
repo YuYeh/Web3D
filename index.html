@@ -12,7 +12,6 @@
 			--card-hover-border: #1e3a5f;
 			--card-hover-shadow: 0 10px 24px -12px rgba(30, 58, 95, 0.16);
 			--primary-color: #1e3a5f;
-			--primary-hover: #2c4f7c;
 			--text-main: #0f172a;
 			--text-sub: #475569;
 			--muted: #64748b;
@@ -106,6 +105,7 @@
 		}
 
 		.card {
+			position: relative;
 			display: flex;
 			flex-direction: column;
 			background-color: var(--card-bg);
@@ -115,10 +115,25 @@
 			transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 		}
 
+		.card-clickable {
+			cursor: pointer;
+		}
+
 		.card:hover {
 			transform: translateY(-3px);
 			box-shadow: var(--card-hover-shadow);
 			border-color: var(--card-hover-border);
+		}
+
+		.card-clickable:hover .card-title {
+			color: var(--primary-color);
+		}
+
+		.stretched-link::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: 1;
 		}
 
 		.media {
@@ -199,6 +214,11 @@
 			margin-bottom: 0.45rem;
 		}
 
+		.card-title a {
+			color: inherit;
+			text-decoration: none;
+		}
+
 		.card-desc {
 			font-size: 0.92rem;
 			color: var(--text-sub);
@@ -211,6 +231,10 @@
 			flex-wrap: wrap;
 			gap: 0.4rem;
 			margin-bottom: 1rem;
+		}
+
+		.tags:last-child {
+			margin-bottom: 0;
 		}
 
 		.tag {
@@ -241,16 +265,9 @@
 			transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 		}
 
-		.btn-primary {
-			background: var(--primary-color);
-			color: #ffffff;
-		}
-
-		.btn-primary:hover {
-			background: var(--primary-hover);
-		}
-
 		.btn-secondary {
+			position: relative;
+			z-index: 2;
 			background: transparent;
 			color: var(--text-main);
 			border: 1px solid var(--card-border);
@@ -275,7 +292,7 @@
 
 	<main>
 		<section class="grid">
-			<article class="card">
+			<article class="card card-clickable">
 				<div class="media">
 					<img src="gifs/ChristmasTree.gif" alt="Xmas Lights with HTML and CSS preview" loading="lazy">
 				</div>
@@ -284,20 +301,17 @@
 						<span class="card-index">01</span>
 						<span class="card-kind">Interactive</span>
 					</div>
-					<h2 class="card-title">Xmas Lights with HTML &amp; CSS</h2>
+					<h2 class="card-title"><a class="stretched-link" href="ChristmasTree.html">Xmas Lights with HTML &amp; CSS</a></h2>
 					<p class="card-desc">結合多層 CSS 飄雪動畫、動態 HSL 聖誕燈泡與背景音樂控制的互動賀卡頁面。</p>
 					<div class="tags">
 						<span class="tag">HTML / CSS</span>
 						<span class="tag">JavaScript</span>
 						<span class="tag">jQuery</span>
 					</div>
-					<div class="actions">
-						<a class="btn btn-primary" href="ChristmasTree.html">開啟 Demo</a>
-					</div>
 				</div>
 			</article>
 
-			<article class="card">
+			<article class="card card-clickable">
 				<div class="media">
 					<img src="gifs/Gallery.gif" alt="3D Gallery Layout preview" loading="lazy">
 				</div>
@@ -306,21 +320,17 @@
 						<span class="card-index">02</span>
 						<span class="card-kind">Interactive</span>
 					</div>
-					<h2 class="card-title">3D Gallery Layout</h2>
+					<h2 class="card-title"><a class="stretched-link" href="Gallery.html">3D Gallery Layout</a></h2>
 					<p class="card-desc">以 Three.js 打造 3D 畫廊空間，實作多組聚光燈陰影、即時亮度調整與自動擺頭監視器視角切換。</p>
 					<div class="tags">
 						<span class="tag">Three.js</span>
 						<span class="tag">WebGL</span>
 						<span class="tag">Lighting &amp; Shadow</span>
 					</div>
-					<div class="actions">
-						<a class="btn btn-primary" href="Gallery.html">開啟 Demo</a>
-						<a class="btn btn-secondary" href="images/Gallery floor plan.jpg" target="_blank" rel="noopener noreferrer">平面圖</a>
-					</div>
 				</div>
 			</article>
 
-			<article class="card">
+			<article class="card card-clickable">
 				<div class="media">
 					<img src="gifs/HarryPotter.gif" alt="Harry Potter 3D Gallery preview" loading="lazy">
 				</div>
@@ -329,20 +339,17 @@
 						<span class="card-index">03</span>
 						<span class="card-kind">Interactive</span>
 					</div>
-					<h2 class="card-title">Harry Potter 3D Gallery</h2>
+					<h2 class="card-title"><a class="stretched-link" href="Gallery_Ver2.0.html">Harry Potter 3D Gallery</a></h2>
 					<p class="card-desc">主題展間升級版：支援下拉選單平滑運鏡、Raycaster 點擊畫作簡介，以及四分割監控畫面與平面圖遙控。</p>
 					<div class="tags">
 						<span class="tag">Three.js</span>
 						<span class="tag">Raycaster</span>
 						<span class="tag">Multi-Viewport</span>
 					</div>
-					<div class="actions">
-						<a class="btn btn-primary" href="Gallery_Ver2.0.html">開啟 Demo</a>
-					</div>
 				</div>
 			</article>
 
-			<article class="card">
+			<article class="card card-clickable">
 				<div class="media">
 					<img src="gifs/TiltLabyrinth.gif" alt="Tilt Labyrinth preview" loading="lazy">
 				</div>
@@ -351,15 +358,12 @@
 						<span class="card-index">04</span>
 						<span class="card-kind">Interactive</span>
 					</div>
-					<h2 class="card-title">Tilt Labyrinth</h2>
+					<h2 class="card-title"><a class="stretched-link" href="TiltLabyrinth.html">Tilt Labyrinth</a></h2>
 					<p class="card-desc">透過行動裝置陀螺儀（DeviceOrientation）驅動重力方向，實作 3D 滾球迷宮與球體、牆面及洞口碰撞偵測。</p>
 					<div class="tags">
 						<span class="tag">Three.js</span>
 						<span class="tag">Physics Collision</span>
 						<span class="tag">Gyroscope</span>
-					</div>
-					<div class="actions">
-						<a class="btn btn-primary" href="TiltLabyrinth.html">開啟 Demo</a>
 					</div>
 				</div>
 			</article>
@@ -374,7 +378,7 @@
 						<span class="card-index">05</span>
 						<span class="card-kind">Client-Server</span>
 					</div>
-					<h2 class="card-title">Circle-Rect Collision (Client-Server)</h2>
+					<h2 class="card-title">Circle-Rect Collision</h2>
 					<p class="card-desc">前端 Three.js 透過 Node.js + ShellJS 呼叫 C 原生編譯的碰撞偵測程式，即時回傳結果並觸發視覺與音效回饋。</p>
 					<div class="tags">
 						<span class="tag">Node.js</span>
@@ -382,7 +386,6 @@
 						<span class="tag">C Native</span>
 					</div>
 					<div class="actions">
-						<a class="btn btn-primary" href="https://www.youtube.com/watch?v=S_1UR-1uUT4" target="_blank" rel="noopener noreferrer">觀看影片</a>
 						<a class="btn btn-secondary" href="CircleRectCollisionByServer.zip" download="CircleRectCollisionByServer.zip">下載專案 (.zip)</a>
 					</div>
 				</div>
@@ -406,7 +409,6 @@
 						<span class="tag">Node.js</span>
 					</div>
 					<div class="actions">
-						<a class="btn btn-primary" href="https://www.youtube.com/watch?v=5jw1SlSFIKQ" target="_blank" rel="noopener noreferrer">觀看影片</a>
 						<a class="btn btn-secondary" href="RaceByServer.zip" download="RaceByServer.zip">下載專案 (.zip)</a>
 					</div>
 				</div>
