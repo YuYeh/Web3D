@@ -1,10 +1,10 @@
-# Web 3D 作品集
+# Web 3D with Three.js
 
 [![Deploy to GitHub Pages](https://github.com/YuYeh/Web3D/actions/workflows/deploy.yml/badge.svg)](https://github.com/YuYeh/Web3D/actions/workflows/deploy.yml)
 
 以 **Three.js / WebGL**、**HTML/CSS** 與 **Node.js / Socket.IO** 開發的 Web 3D 互動作品，涵蓋 3D 展間漫遊、多視角監控、物理碰撞與多人連線。
 
-[作品集首頁（GitHub Pages）](https://yuyeh.github.io/Web3D/)
+[線上展示（GitHub Pages）](https://yuyeh.github.io/Web3D/)
 
 ---
 
